@@ -1,80 +1,115 @@
 # Data Tables Rule
 
-Data grids use **TanStack Table** (headless, presentational) and keep
-pagination/sort/search in URL state via **nuqs**.
+Admin grids use **TanStack Table** (headless, presentational) with list state in
+**nuqs** URL params. One shared table shell, one column factory per feature, and
+a toolbar that owns filtering (`rules/DATA-TABLE-TOOLBAR.MD`).
 
-## Architecture
-
-- A shared, presentational `DataTable` wrapper (`shared/components/ui/`)
-  renders `columns` + `data` with `useReactTable`. Keep business logic outside this wrapper.
-- Column definitions are built by a **per-feature factory**
-  (`<Feature>Columns.tsx`) that returns `ColumnDef<T, unknown>[]` and receives
-  action callbacks as props.
-- A **view** component owns state: it reads nuqs URL params, calls the query
-  hooks, and passes columns + data down.
+## Anatomy
 
 ```
-features/admin/
+features/<feature>/
   components/
-    GamesColumns.tsx   # buildGamesColumns({ onEdit, onDelete, ... })
-    GamesView.tsx      # nuqs state + queries + <DataTable>
+    <Feature>View.tsx        # URL state + queries + toolbar + table + modals
+    <Feature>Columns.tsx     # column factory (data only)
+  services/queries.ts
+shared/components/table/
+  DataTable.tsx              # presentational shell
+  DataTableSkeleton.tsx      # loading mirror of the shell
+  DataToolbar.tsx            # filters, sort, view mode
+  DataToolbarFields.tsx      # date range / select / multi-select
+  TableRowActions.tsx        # 2 inline actions + overflow menu
+  StatusToggleButton.tsx     # clickable status cell
 ```
 
-## Column factories
+- The **view** owns URL state, queries, mutations, and modals. It passes
+  `columns`, `data`, pagination handlers, and row handlers down.
+- Column definitions live in a factory so cells receive callbacks as props and
+  stay free of hooks and query calls.
+- The shared shell contains no feature logic: no fetching, no mutations.
 
-```ts
-// GamesColumns.tsx
-export const buildGamesColumns = ({
-  onToggleActive,
-  onDelete,
-}: {
-  onToggleActive: (g: AdminGame) => void;
-  onDelete: (g: AdminGame) => void;
-}): ColumnDef<AdminGame, unknown>[] => [
-  { id: "title", accessorKey: "title", header: "Game" },
-  { id: "active", accessorKey: "isActive", header: "Status" },
-  {
-    id: "actions",
-    cell: ({ row }) => (
-      <Group gap="xs">
-        <Button onClick={() => onToggleActive(row.original)}>Toggle</Button>
-        <Button onClick={() => onDelete(row.original)}>Delete</Button>
-      </Group>
-    ),
-  },
-];
-```
+## Page shell
 
-## View with URL-driven pagination
+- Every admin table page renders a title, a description, an optional primary
+  action ("Add new"), then the toolbar, then the table, then pagination.
+- The primary action belongs in the page header, never in the toolbar.
+- Empty and error states live inside the table region so the page chrome does
+  not jump when data arrives.
 
-```tsx
-// GamesView.tsx
-"use client";
-const [page, setPage] = useQueryState("page", parseAsInteger.withDefault(1));
-const [pageSize, setPageSize] = useQueryState("pageSize", parseAsInteger.withDefault(20));
-const [q, setQ] = useQueryState("q", parseAsString.withDefault(""));
+## Table shell responsibilities
 
-const { data, totalRecords } = useAdminGames(page, pageSize, q);
+- Mantine `Table` inside a `Card` + `ScrollArea` (`type="scroll"`), sticky
+  header, column borders, hover highlight.
+- Sorting is **local** (`useState<SortingState>`, client-side over the current
+  page). Server ordering comes from the toolbar sort param. Do not silently mix
+  the two.
+- Sortable headers show a direction icon and a tooltip describing the next
+  click; non-sortable columns get no handler.
+- `loading` renders a skeleton with the real column count and row height, not a
+  spinner.
+- Empty data renders one full-width cell: icon, "No results found", a hint, and
+  a clear-filters button when the handler exists.
+- Footer: "Showing X to Y of N records", rows-per-page `Select`, and
+  `Pagination` with edges. Hide the footer when `totalRecords === 0`.
+- Optional grid mode renders the same rows through `renderCard` in a
+  `SimpleGrid` (`base: 1, sm: 2, lg: 3, xl: 4`).
+- `onRowClick` is an enhancement: the identity cell also renders a link to the
+  same destination, and interactive cells stop propagation so a button never
+  also navigates.
 
-<DataTable
-  columns={columns}
-  data={data ?? []}
-  totalRecords={totalRecords}
-  page={page}
-  pageSize={pageSize}
-  onPageChange={setPage}
-  onPageSizeChange={(n) => { setPageSize(n); setPage(1); }}
-/>
-```
+Full shell: `examples/DATA-TABLE.MD`; view wiring with the toolbar and query:
+`examples/DATA-TABLE-VIEW.MD`.
 
-## Server-side pagination
+## Columns
 
-- Pass `page`/`pageSize` + filters into the query hooks; they map to cursor
-  or offset pagination on the server (see `rules/DATA-FETCHING.MD`).
-- Mapping `page` -> `offset` happens inside the query hook, not in the table.
+Order reads like a sentence about the row: identity -> secondary detail ->
+money/quantity -> status -> timestamp -> actions.
+
+- Identity: primary text plus a muted secondary line (`Stack gap={2}`), linked
+  to the detail page.
+- Money: aligned numbers with `toFixed(2)`; a sale price precedes the
+  struck-through original.
+- Quantities: value plus its unit context ("12 in stock", "3 variants").
+- Timestamps: relative time component, never a raw ISO string.
+- Status: `Badge`/`StatusBadge` with a tone, not colored plain text.
+- **Interactive cells are expected**: a cell may be a button or control that
+  acts on that row (activate/deactivate, approve, copy, open). It must expose an
+  `aria-label`, show its pending state, and stop propagation.
+- The actions column is always last, `id: "actions"`, empty header,
+  `enableSorting: false`.
+
+Column factory: `examples/DATA-TABLE-COLUMNS.MD`; button cells:
+`examples/DATA-TABLE-INTERACTIVE-CELLS.MD`.
+
+## Row actions (three controls, not just a kebab)
+
+Every row renders **three visible controls**: up to two inline icon buttons for
+the primary actions, plus one overflow menu for the complete list.
+
+- Inline: `ActionIcon variant="outline" size="sm"` wrapped in `Tooltip`, with an
+  `aria-label` matching the tooltip.
+- Overflow: a kebab `ActionIcon` opening a `Menu` (`position="bottom-end"`).
+- Mirror every inline action inside the menu; the menu is the full, ordered
+  list. The menu alone is never the only way to reach a primary action.
+- Order: read-only actions (view, open in storefront) first, then mutations,
+  then a `MenuDivider` before destructive actions.
+- Destructive or hard-to-reverse items confirm in a dialog that names the exact
+  consequence and repeats the action label ("Delete product"), never "Are you
+  sure?".
+- Disable or queue an action while its mutation is pending.
+- Never stack three unrelated inline buttons; the third control is the menu.
+
+Layout and menu implementation: `examples/DATA-TABLE-ROW-ACTIONS.MD`.
+
+## Pagination
+
+- Page sizes: 10, 20, 30, 40, 50.
+- Changing filters, search, sort, or page size resets `page` to 1.
+- Mapping `page` -> `offset` happens inside the query hook, never in the table.
 
 ## Defaults
 
-- Table renders a skeleton while `isLoading`.
-- Empty state shows a "No results" card with a clear-filters action.
-- Row click (when enabled) skips actions columns and sortable headers.
+- Long text truncates (`truncate`/`lineClamp`); the table never widens a page.
+- Numeric and date columns keep a stable width so rows do not jump between
+  pages.
+- Mobile: the shell scrolls horizontally, the identity column stays readable,
+  and secondary columns are the first candidates to hide (`rules/STYLING.MD`).

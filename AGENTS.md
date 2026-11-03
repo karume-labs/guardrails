@@ -41,7 +41,9 @@ entry point, and Claude Code uses it when the project has no `CLAUDE.md`.
 | `rules/ORPC.MD`                           | oRPC folder structure + client + React Query |
 | `rules/ELYSIA-EDEN.MD`                    | Elysia + Eden standalone API stack           |
 | `rules/STATE-MANAGEMENT.MD`                 | nuqs, URL-driven state                       |
-| `rules/DATA-TABLES.MD`                      | TanStack Table + nuqs data grids             |
+| `rules/DATA-TABLES.MD`                      | Admin table shell, columns, row actions      |
+| `rules/DATA-TABLE-TOOLBAR.MD`               | Admin filter toolbar, fields, sorting        |
+| `rules/PRODUCTS-PAGE.MD`                    | Catalog listing + filter panel + mobile      |
 | `rules/SEO.MD`                              | SEO config component, OG metadata            |
 | `rules/TOOLING.MD`                          | Biome, typecheck, lefthook, CI               |
 
@@ -52,7 +54,19 @@ entry point, and Claude Code uses it when the project has no `CLAUDE.md`.
 | `examples/ORPC-STACK.MD`              | Full oRPC server -> client -> React-Query stack |
 | `examples/ELYSIA-EDEN.MD`             | Elysia app assembly + treaty client             |
 | `examples/TANSTACK-QUERY.MD`          | keys.ts + queries.ts + mutations.ts             |
-| `examples/DATA-TABLE.MD`              | TanStack Table columns + view with nuqs         |
+| `examples/DATA-TABLE.MD`              | Shared table shell, states, pagination footer    |
+| `examples/DATA-TABLE-COLUMNS.MD`      | Column factory with linked + action cells        |
+| `examples/DATA-TABLE-INTERACTIVE-CELLS.MD` | Cells that are buttons with row actions     |
+| `examples/DATA-TABLE-ROW-ACTIONS.MD`  | Two inline actions + overflow menu + confirm     |
+| `examples/DATA-TABLE-TOOLBAR.MD`      | Filter toolbar shell (sort, view, clear)         |
+| `examples/DATA-TABLE-TOOLBAR-FIELDS.MD` | Date range, select, multi-select fields        |
+| `examples/DATA-TABLE-STATE.MD`        | Shared nuqs list state for admin tables          |
+| `examples/DATA-TABLE-VIEW.MD`         | View wiring: toolbar + table + query             |
+| `examples/PRODUCTS-PAGE.MD`           | Catalog two-region layout + mobile drawer        |
+| `examples/CATALOG-GRID.MD`            | Listing region: chips, filter trigger, grid      |
+| `examples/CATALOG-FILTERS.MD`         | One filter panel for sidebar + drawer            |
+| `examples/CATALOG-PRICE-FILTER.MD`    | Price slider, inputs, presets + helpers          |
+| `examples/CATALOG-FILTER-STATE.MD`    | nuqs catalog state + infinite query              |
 | `examples/SEO-METADATA.MD`            | SEO component and generateMetadata              |
 | `examples/ERROR-HANDLING.MD`          | Typed error classes + global onError plugin      |
 

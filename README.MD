@@ -19,7 +19,10 @@ agents can load exactly the guidance they need for a given task.
 - **Validation** - TypeBox for Elysia, Zod everywhere else
 - **Server state** - TanStack Query, centralized query keys
 - **URL state** - nuqs (search params as the single source of truth)
-- **Data grids** - TanStack Table backed by nuqs
+- **Data grids** - shared admin table shell, filter toolbar, column
+  factories, and three-control row actions
+- **Products page** - listing region plus a filter panel beside it, with the
+  same panel in a drawer on mobile screens
 - **SEO** - reusable SEO config component with OG/Twitter/JSON-LD metadata
 - **Tooling** - Biome, typecheck, lefthook, CI gates
 
@@ -70,7 +73,9 @@ point it at the guardrails as appropriate.
 - `ORPC.MD` - oRPC stack (folder structure, root router, client).
 - `ELYSIA-EDEN.MD` - Elysia + Eden standalone API stack.
 - `STATE-MANAGEMENT.MD` - nuqs URL state.
-- `DATA-TABLES.MD` - TanStack Table + nuqs.
+- `DATA-TABLES.MD` - admin table shell, columns, interactive cells, row actions.
+- `DATA-TABLE-TOOLBAR.MD` - admin filter toolbar (fields, sort, view, clear).
+- `PRODUCTS-PAGE.MD` - catalog listing + filter panel layout and mobile drawer.
 - `SEO.MD` - SEO config component and metadata.
 - `TOOLING.MD` - Biome, typecheck, lefthook, CI.
 

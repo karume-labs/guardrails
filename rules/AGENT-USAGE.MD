@@ -46,8 +46,8 @@ available:
    - React Native Reusables → `REACT-NATIVE-REUSABLES.MD`
 4. Read **task-dependent** files when the task touches that concern:
    `REACT.MD`, `NEXTJS.MD`, `DATA-FETCHING.MD`, `STATE-MANAGEMENT.MD`,
-   `DATA-TABLES.MD`, `SEO.MD`, `AUTH.MD`, `DRIZZLE.MD`, `SEEDING.MD`,
-   `API-CONTRACT.MD`.
+   `DATA-TABLES.MD`, `DATA-TABLE-TOOLBAR.MD`, `PRODUCTS-PAGE.MD`, `SEO.MD`,
+   `AUTH.MD`, `DRIZZLE.MD`, `SEEDING.MD`, `API-CONTRACT.MD`.
 5. Mirror shapes from `examples/*.MD` that match the task.
 
 ## 3. Task workflow
@@ -64,6 +64,8 @@ available:
    - Restrict `process.env` usage to `env/index.ts`; consume the validated `env`
      object everywhere else.
    - Filter/page/sort state lives in nuqs URL params.
+   - Admin grids use the shared table shell + toolbar; row actions are two
+     inline actions plus an overflow menu that lists every action.
    - Let the UI library own styling - rely on its built-in configuration over `className`/`style` overrides.
 3. **Verify before finishing.** Run the Tooling checks:
    `bun format`, `bun lint`, `bun typecheck` (exact commands may differ per
