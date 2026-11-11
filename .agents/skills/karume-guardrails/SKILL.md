@@ -23,6 +23,20 @@ Correctly apply the target project's active guardrails based on their defined pr
 **Action:** The agent reads `AGENTS.md` to understand conventions, checks `rules/AGENT-USAGE.MD` to see the loading priority, then reads `rules/REACT.MD` and `rules/STYLING.MD`. The agent reviews `examples/` for existing UI patterns before writing the component.
 </example>
 
+## Repository Setup & Guardrails Enforcement
+
+When setting up or enforcing guardrails in a repository (modeled after `vaunt`):
+
+1. **Mirror the guardrails**: Copy or submodule this repo into `.agents/guardrails/`.
+2. **Project-local rules & entry point**:
+   - Establish `.agents/RULES.md` pointing to `.agents/guardrails/AGENTS.md`.
+   - Create root `AGENTS.md` with the load order, hard rules, layout, and verification commands.
+3. **Automated enforcement script (`scripts/guardrails.ts`)**:
+   - Use `examples/GUARDRAILS-SCRIPT.MD` as inspiration and tailor it strictly to the repository's actual tooling, libraries, and architecture.
+   - **Never enforce rules for libraries the project does not use** (e.g. omit Mantine dot-notation and `no-classname` checks in shadcn or backend-only projects; omit UI checks entirely in API repositories).
+   - Add `"guardrails": "bun scripts/guardrails.ts"` to root `package.json`.
+   - Wire `guardrails` into pre-commit in `lefthook.yml` alongside Biome and typecheck.
+
 ## Editing Guidelines
 
 - Preserve project-local conventions and make the smallest change that solves the task.
@@ -31,5 +45,9 @@ Correctly apply the target project's active guardrails based on their defined pr
 
 ## Verification
 
-- Run the target project's documented format, lint, typecheck, and relevant tests.
+- Run the target project's documented verification commands:
+  - `bun format`
+  - `bun lint`
+  - `bun guardrails`
+  - `bun typecheck`
 - Only report commands and checks that were successfully executed.

@@ -8,12 +8,21 @@ exactly one library per project (Mantine or shadcn) and stay consistent.
 1. **Let the library do the work.** Use the library's primitives, variants,
    and style props. Rely exclusively on the library's styling mechanisms instead of appending `className`, inline `style`, or custom
    CSS/SCSS to fight the framework.
-2. **No TailwindCSS in Mantine projects.** `tailwind` classes and the
+2. **Check available variants and props first.** Always inspect the component's API for existing props, variants, sizes, and states before applying any custom styles. If a prop or variant can achieve the desired look or behavior, use it instead of manually styling or re-implementing it.
+3. **No TailwindCSS in Mantine projects.** `tailwind` classes and the
    `tailwind-merge`/`clsx` helper chains are banned where Mantine is the UI
    library.
-3. **Custom styling lives in the theme**, not in the component. Register new
+4. **Custom styling lives in the theme**, not in the component. Register new
    colors, radii, and tokens once in the theme provider and reference them
    from everywhere.
+
+## Check Available Props & Variants First
+
+Before styling any UI component or wrapping it with custom styling:
+
+- **Inspect component API & variants first:** Review the component's TypeScript props, CVA variant definitions, or Mantine props (e.g., `variant`, `size`, `color`, `radius`, `loading`, `disabled`, layout props) to see what is already supported.
+- **Never style what a variant or prop already handles:** Do not write custom classes, inline styles, or wrapper elements to simulate an appearance or behavior that the component already provides natively via a prop or variant (e.g. `variant="outline"`, `size="sm"`, `color="dimmed"`).
+- **Extend via variants, not one-off overrides:** If the component genuinely lacks the required styling, extend the component's variant definitions (e.g. `cva` in shadcn or theme variants in Mantine) rather than hacking one-off overrides at the call site.
 
 ## UI Libraries
 

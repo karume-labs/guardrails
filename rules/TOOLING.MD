@@ -9,6 +9,7 @@ commit lands.
 | :------------------ | :-------------------------------- | :------------------------- |
 | Biome               | Lint + format (+ organize imports) | `bunx biome check --write` |
 | TypeScript (`tsc`)  | Typecheck (strict)                | `bun typecheck`            |
+| Guardrails CLI      | Rule compliance validator         | `bun guardrails`           |
 | Lefthook            | Git hooks (pre-commit)            | auto on commit             |
 | Bun                 | Package manager + runner          | `bun install`, `bun run`   |
 
@@ -22,7 +23,7 @@ commit lands.
 
 ## Commands per package
 
-Every package carries the same three scripts in `package.json`:
+Every package carries standard scripts in `package.json`:
 
 ```jsonc
 {
@@ -34,8 +35,8 @@ Every package carries the same three scripts in `package.json`:
 }
 ```
 
-Root `package.json` exposes `bun lint`, `bun format`, `bun typecheck`
-that fan out to all workspaces.
+Root `package.json` exposes `bun lint`, `bun format`, `bun typecheck`, and
+`bun guardrails` (`bun scripts/guardrails.ts`, see `examples/GUARDRAILS-SCRIPT.MD`).
 
 ## Pre-commit (Lefthook)
 
@@ -49,12 +50,15 @@ pre-commit:
       stage_fixed: true
     typecheck:
       run: bun typecheck
+    guardrails:
+      run: bun run guardrails
 ```
 
 - `stage_fixed: true` re-stages files biome rewrites - ensure the tree is formatted before
   committing.
 - `bun typecheck` runs over the whole workspace, so keep it fast (~a few
   seconds) or scope it per commit.
+- `guardrails` runs `bun scripts/guardrails.ts` to block rule violations (imports, line limits, env usage, etc.).
 
 ## Post-task verification
 
@@ -62,7 +66,8 @@ After finishing a task:
 
 1. `bun format` - fix formatting.
 2. `bun lint` - fix lint issues (imports, types).
-3. `bun typecheck` - prove the type graph is sound.
+3. `bun guardrails` - ensure all guardrail rules are met (or document exemptions).
+4. `bun typecheck` - prove the type graph is sound.
 
 This is mandatory before declaring work done; the pre-commit hook is a
 backstop, not the primary gate.

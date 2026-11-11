@@ -48,7 +48,8 @@ import { Grid, GridCol, Card, CardSection } from "@mantine/core";
 
 1. **Component Restructuring:** We have full freedom to refactor the UI structure itself to make the layouts cleaner and more robust. If a layout can be achieved more elegantly with a different Mantine component (e.g., swapping a complex `Box` layout for a `SimpleGrid` or `Paper`), we will do so.
 2. **Semantic Mantine Components:** Ensure we are using the correct Mantine components for their intended semantic purpose. For instance, using `<Card>` or `<Paper>` instead of styling a `<Box>` to look like a card. Using `<Anchor>` for links instead of styling a `<Text component="a">`.
-3. **Responsive Design native props:** Ensure responsive behavior leverages Mantine's native object syntax (e.g., `w={{ base: '100%', md: '50%' }}`) or hooks (`hiddenFrom`, `visibleFrom`) rather than messy manual styles.
+3. **Check Available Variants and Props First:** Before applying custom style props or wrapper elements, check the Mantine component's available variants and props (e.g., `variant="subtle"`, `size="sm"`, `color="dimmed"`, `leftSection`, `justify`). Use native variants and props whenever they can satisfy the requirement instead of re-implementing styles manually.
+4. **Responsive Design native props:** Ensure responsive behavior leverages Mantine's native object syntax (e.g., `w={{ base: '100%', md: '50%' }}`) or hooks (`hiddenFrom`, `visibleFrom`) rather than messy manual styles.
 
 ## Common Patterns & Refactoring Strategies
 

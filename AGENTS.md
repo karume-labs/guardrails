@@ -35,7 +35,7 @@ entry point, and Claude Code uses it when the project has no `CLAUDE.md`.
 | `rules/NEXTJS.MD`                           | App Router, routing, metadata                |
 | `rules/REACT-NATIVE.MD`                     | React Native, Expo, app.json plugins         |
 | `rules/REACT-NATIVE-REUSABLES.MD`           | React Native Reusables (shadcn style)        |
-| `rules/STYLING.MD`                          | Mantine + shadcn, no style overrides         |
+| `rules/STYLING.MD`                          | Mantine + shadcn, check variants/props first, no overrides |
 | `rules/DATA-FETCHING.MD`                    | TanStack Query, keys, service colocation     |
 | `rules/API-CONTRACT.MD`                     | End-to-end type safety (shared principles)   |
 | `rules/ORPC.MD`                           | oRPC folder structure + client + React Query |
@@ -45,7 +45,7 @@ entry point, and Claude Code uses it when the project has no `CLAUDE.md`.
 | `rules/DATA-TABLE-TOOLBAR.MD`               | Admin filter toolbar, fields, sorting        |
 | `rules/PRODUCTS-PAGE.MD`                    | Catalog listing + filter panel + mobile      |
 | `rules/SEO.MD`                              | SEO config component, OG metadata            |
-| `rules/TOOLING.MD`                          | Biome, typecheck, lefthook, CI               |
+| `rules/TOOLING.MD`                          | Biome, typecheck, guardrails CLI, lefthook   |
 
 ## Examples index
 
@@ -69,6 +69,7 @@ entry point, and Claude Code uses it when the project has no `CLAUDE.md`.
 | `examples/CATALOG-FILTER-STATE.MD`    | nuqs catalog state + infinite query              |
 | `examples/SEO-METADATA.MD`            | SEO component and generateMetadata              |
 | `examples/ERROR-HANDLING.MD`          | Typed error classes + global onError plugin      |
+| `examples/GUARDRAILS-SCRIPT.MD`       | Guardrails AST/regex check script (`scripts/guardrails.ts`) |
 
 ## Hard rules (non-negotiable)
 
@@ -76,7 +77,7 @@ entry point, and Claude Code uses it when the project has no `CLAUDE.md`.
 2. No relative imports. Absolute path aliases only.
 3. Components and functions are arrow functions with named exports.
 4. Every project is organized feature-first (rails between API and web).
-5. Let the UI library own styling. No `className`/`style` overrides.
+5. Let the UI library own styling. Check available variants and props first; no `className`/`style` overrides.
 6. Server state goes through TanStack Query; every rule in
    `rules/API-CONTRACT.MD` and `rules/ORPC.MD` is mandatory for
    end-to-end type safety.

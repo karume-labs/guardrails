@@ -67,7 +67,7 @@ point it at the guardrails as appropriate.
 - `NEXTJS.MD` - App Router, routing, metadata.
 - `REACT-NATIVE.MD` - React Native, Expo, app.json plugins.
 - `REACT-NATIVE-REUSABLES.MD` - React Native Reusables (shadcn style).
-- `STYLING.MD` - Mantine or shadcn; no `className`/`style` overrides.
+- `STYLING.MD` - Mantine or shadcn; check variants/props first, no `className`/`style` overrides.
 - `DATA-FETCHING.MD` - TanStack Query, query keys, colocation.
 - `API-CONTRACT.MD` - shared end-to-end type safety principles and error envelope.
 - `ORPC.MD` - oRPC stack (folder structure, root router, client).
@@ -77,7 +77,7 @@ point it at the guardrails as appropriate.
 - `DATA-TABLE-TOOLBAR.MD` - admin filter toolbar (fields, sort, view, clear).
 - `PRODUCTS-PAGE.MD` - catalog listing + filter panel layout and mobile drawer.
 - `SEO.MD` - SEO config component and metadata.
-- `TOOLING.MD` - Biome, typecheck, lefthook, CI.
+- `TOOLING.MD` - Biome, typecheck, guardrails verification script (`scripts/guardrails.ts`), lefthook, CI.
 
 ## How to evolve these rules
 

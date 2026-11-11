@@ -14,19 +14,19 @@ agent produces. This file defines the loading order and the task workflow so
 the same behavior happens regardless of which agent (opencode, Cursor, Claude,
 Codex, ...) is running.
 
-## 1. Surface the rules into context
+## 1. Surface the rules into context & setup
 
-Agents only follow rules that are actually in their context. Instead of
-instructing the model to fetch external repositories, make the content directly
-available:
+Agents only follow rules that are actually in their context. Follow the standard setup pattern (as implemented in `vaunt`):
 
-- **Recommended:** mirror `rules/*.MD` + `examples/*.MD` into the working
-  repo under `.agents/` (or `.github/`/docs), and add a pointer in the repo's
-  `AGENTS.md`.
-- **Synchronized:** git submodule or a `bun`/scripted copy job keeps them in
-  sync across projects. Update all workspaces when guardrails change.
-- **Strict trade-off:** injecting the full set costs context tokens. On large
-  tasks, load only the rules for the files being touched (see load order).
+1. **Mirror the guardrails:** Copy or submodule this repository into `.agents/guardrails/` in the target project.
+2. **Project-local rules & entry point:**
+   - Define project-specific constraints in `.agents/RULES.md` pointing to `.agents/guardrails/AGENTS.md` as the single source of truth.
+   - Maintain a root `AGENTS.md` specifying the agent load order, non-negotiable rules, project layout, and verification commands.
+3. **Automated guardrails script (`scripts/guardrails.ts`):**
+   - Adapt the enforcement script from `examples/GUARDRAILS-SCRIPT.MD` to fit the repo's actual tooling and libraries. **Do not enforce rules for libraries not present** (e.g. no Mantine dot-notation or `no-classname` checks in shadcn repos; no UI checks in backend-only projects).
+   - Add `"guardrails": "bun scripts/guardrails.ts"` to root `package.json`.
+   - Wire `guardrails` into `lefthook.yml` alongside `biome check` and `bun typecheck`.
+4. **Skill discovery:** Link or copy `.agents/skills/karume-guardrails/` into `.agents/skills/` (and `.claude/skills/` if using Claude Code).
 
 ## 2. Load order (before writing code)
 
@@ -66,10 +66,10 @@ available:
    - Filter/page/sort state lives in nuqs URL params.
    - Admin grids use the shared table shell + toolbar; row actions are two
      inline actions plus an overflow menu that lists every action.
-   - Let the UI library own styling - rely on its built-in configuration over `className`/`style` overrides.
-3. **Verify before finishing.** Run the Tooling checks:
-   `bun format`, `bun lint`, `bun typecheck` (exact commands may differ per
-   project - check its package.json).
+   - Let the UI library own styling - check available component variants and props before styling, and rely on built-in configuration over `className`/`style` overrides.
+3. **Verify before finishing.** Run the mandatory verification checks:
+   `bun format`, `bun lint`, `bun guardrails`, `bun typecheck` (exact commands
+   may differ per project - check its package.json and AGENTS.md).
 4. **Report honestly.** If a rule could not be followed (framework constraint,
    missing config), say so explicitly rather than silently deviating.
 
