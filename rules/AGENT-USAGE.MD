@@ -67,9 +67,12 @@ Agents only follow rules that are actually in their context. Follow the standard
    - Admin grids use the shared table shell + toolbar; row actions are two
      inline actions plus an overflow menu that lists every action.
    - Let the UI library own styling - check available component variants and props before styling, and rely on built-in configuration over `className`/`style` overrides.
-3. **Verify before finishing.** Run the mandatory verification checks:
-   `bun format`, `bun lint`, `bun guardrails`, `bun typecheck` (exact commands
-   may differ per project - check its package.json and AGENTS.md).
+3. **Verify before finishing (Mandatory Pre-Commit Cleanup Loop):**
+   Before committing, run a full cleanup loop to minimize manual human review:
+   1. Read all relevant guardrails `.md` files and changed/touched code.
+   2. Enforce every rule and update any non-compliant code, `.md` files, or guardrail scripts.
+   3. Run `bun format`, `bun lint`, `bun guardrails`, and `bun typecheck` (exact commands may differ per project - check `package.json` and `AGENTS.md`).
+   4. Repeat steps 1–3 in a loop until a full pass produces **zero** further changes or violations.
 4. **Report honestly.** If a rule could not be followed (framework constraint,
    missing config), say so explicitly rather than silently deviating.
 

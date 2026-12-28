@@ -42,6 +42,27 @@ Before styling any UI component or wrapping it with custom styling:
 
 Replace inline styles (`style={{ ... }}`) with the UI library's primitives, variants, style props, or proper components (e.g., use `next/image` instead of `img` tags).
 
+## Buttons & Icons
+
+- **Icon placement on buttons:** Place button icons on the **right** side (`rightSection` in Mantine, trailing icon in shadcn/React Native), never on the left.
+- **Two horizontal buttons:** Make the primary action button **larger** than the secondary button (e.g., `flex={1}` or wider/larger size).
+- **Vertical buttons:** Place the primary action button on **top** and the secondary action below it.
+
+## Colors & Badges
+
+- **Follow the brand design guide:** Never use green for success states or red for destructive actions.
+- **Destructive actions:** Style destructive actions as **dimmed** (neutral/muted), not red.
+- **Badges:** Use **variants** (e.g., `filled`, `light`, `outline`, `dot`) to distinguish states rather than different colors. Keep colors aligned with the brand palette and neutral/dimmed tokens.
+
+## Active State in Lists & Navbars
+
+For any vertical or horizontal list with an active state (navbars, sidebars, tabs, filter lists):
+
+- **Semantic attribute:** Set `aria-current="page"` on active navigation links (or `aria-selected` on selectable list items).
+- **Active matching:** Match exact path or nested sub-routes (`pathname === href || pathname?.startsWith(`${href}/`)`).
+- **Vertical lists (e.g., sidebars):** Use `variant="light"` (or equivalent active surface) with a sticky/accent indicator on the item, and wrap collapsed icon-only items in a `Tooltip`.
+- **Horizontal lists (e.g., top navbars):** Differentiate active items with bolder weight (`fw={700}`), underline (`td="underline"`), and the active brand text token.
+
 ## Mobile Friendly Tables
 
 Tables must be designed with mobile devices in mind. Use the following techniques to ensure readability and usability on small screens:

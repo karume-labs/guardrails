@@ -43,11 +43,16 @@ When setting up or enforcing guardrails in a repository (modeled after `vaunt`):
 - Keep rule files focused and under roughly 150 lines. Update `AGENTS.md` and `README.MD` when adding or splitting a rule.
 - Maintain a single, centralized source of truth for all rules across tools and agents.
 
-## Verification
+## Verification & Pre-Commit Cleanup Loop
 
-- Run the target project's documented verification commands:
-  - `bun format`
-  - `bun lint`
-  - `bun guardrails`
-  - `bun typecheck`
+Before every commit, run an iterative cleanup loop so manual human review is minimized:
+
+1. Read all applicable guardrails `.md` files and inspect all touched code.
+2. Fix any violations in code, update `.md` docs/indexes if rules or shapes changed, and keep `scripts/guardrails.ts` aligned.
+3. Run the target project's documented verification commands:
+   - `bun format`
+   - `bun lint`
+   - `bun guardrails`
+   - `bun typecheck`
+4. Repeat steps 1–3 in a loop until no more changes or fixes are needed.
 - Only report commands and checks that were successfully executed.

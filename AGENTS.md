@@ -70,6 +70,7 @@ entry point, and Claude Code uses it when the project has no `CLAUDE.md`.
 | `examples/SEO-METADATA.MD`            | SEO component and generateMetadata              |
 | `examples/ERROR-HANDLING.MD`          | Typed error classes + global onError plugin      |
 | `examples/GUARDRAILS-SCRIPT.MD`       | Guardrails AST/regex check script (`scripts/guardrails.ts`) |
+| `examples/MOBILE-PATTERNS.MD`         | Toasts, haptics, push/live alerts, onboarding, long-press help |
 
 ## Hard rules (non-negotiable)
 

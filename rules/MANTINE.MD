@@ -34,6 +34,8 @@ import { Grid, GridCol, Card, CardSection } from "@mantine/core";
 ```
 
 - Use theme refs (`bg="var(--mantine-color-card)"`) for dynamic surfaces.
+- **Button icons:** Always use `rightSection` for button icons (never `leftSection`).
+- **Badges & destructive actions:** Use `variant` (`filled`, `light`, `outline`, `dot`) to represent states instead of different colors; style destructive actions as `dimmed` (never red) and never use green for success.
 - Icons come from a single icon set (`@tabler/icons-react`). Follow icon stroke conventions (`size`, `stroke`).
 
 ## Spacing Rules & Best Practices

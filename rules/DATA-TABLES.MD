@@ -70,10 +70,11 @@ money/quantity -> status -> timestamp -> actions.
   struck-through original.
 - Quantities: value plus its unit context ("12 in stock", "3 variants").
 - Timestamps: relative time component, never a raw ISO string.
-- Status: `Badge`/`StatusBadge` with a tone, not colored plain text.
-- **Interactive cells are expected**: a cell may be a button or control that
-  acts on that row (activate/deactivate, approve, copy, open). It must expose an
-  `aria-label`, show its pending state, and stop propagation.
+- Status: `Badge`/`StatusBadge` using **variants** (`filled`, `light`, `outline`, `dot`) to distinguish states rather than different colors (no green for success; dimmed for destructive/inactive).
+- **Helper text & tooltips:** Add `Tooltip`s on truncated values, icon-only controls, and non-obvious headers/statuses; provide concise helper text under table/page headers when context is needed.
+- **Selects with option descriptions:** When a select or filter dropdown has options whose effect is not obvious, include a `description` on each option.
+- **Sorting & ordering:** Expose clear sort controls and default to a predictable order (e.g., newest first or explicit `sortOrder`).
+- **Interactive cells are expected**: a cell may be a button, switch, or inline status control that acts on that row (toggle status, approve, copy, open) for effortless status changes. It must expose an `aria-label`, show its pending state, and stop propagation.
 - The actions column is always last, `id: "actions"`, empty header,
   `enableSorting: false`.
 
@@ -82,14 +83,12 @@ Column factory: `examples/DATA-TABLE-COLUMNS.MD`; button cells:
 
 ## Row actions (three controls, not just a kebab)
 
-Every row renders **three visible controls**: up to two inline icon buttons for
-the primary actions, plus one overflow menu for the complete list.
+Every row renders **three visible controls**: up to **two** inline quick-action icon buttons plus one **"more" (`⋮`)** icon button.
 
 - Inline: `ActionIcon variant="outline" size="sm"` wrapped in `Tooltip`, with an
   `aria-label` matching the tooltip.
-- Overflow: a kebab `ActionIcon` opening a `Menu` (`position="bottom-end"`).
-- Mirror every inline action inside the menu; the menu is the full, ordered
-  list. The menu alone is never the only way to reach a primary action.
+- Overflow / Context: a "more" `ActionIcon` opening a `Menu` (`position="bottom-end"`) on web/desktop (acting as the row's context menu) or a bottom sheet on mobile.
+- **Duplicate quick actions:** Mirror every inline quick-action icon inside the overflow menu / bottom sheet so the menu/sheet always holds the complete, ordered list of actions.
 - Order: read-only actions (view, open in storefront) first, then mutations,
   then a `MenuDivider` before destructive actions.
 - Destructive or hard-to-reverse items confirm in a dialog that names the exact
