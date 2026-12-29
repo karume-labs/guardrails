@@ -91,3 +91,9 @@ point it at the guardrails as appropriate.
 ## Credits
 
 - The principles for skill and rule creation were inspired by [this TikTok video](https://vt.tiktok.com/ZSbMBBdSj/) by Luciana.
+
+## License
+
+Copyright (c) 2026 karume-labs.
+
+This project is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0). See the [LICENSE](LICENSE) file for the full terms, including the restriction on AI training.
